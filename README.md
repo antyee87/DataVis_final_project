@@ -47,7 +47,7 @@
 - Investigation and Monitoring for Ecology at the Taipei Water Special District,(2023-2024)(2/2)
 
 ## 資料處理
-保留特定欄位
+保留特定欄位:
 - 紀錄識別號
 - 觀測年
 - 觀測月
@@ -59,24 +59,23 @@
 - 個體數量
 - TaiCOL編碼
 
-然後依TaiCOL編碼將資料拆分，使用其中較大的資料進行呈現
+然後依TaiCOL編碼將資料拆分，使用其中較大的資料進行呈現 \
 資料處理的部分只上傳處理程式，由於大小過大，沒有上傳原始資料。
 
-## 筆記
-查詢觀測紀錄: https://www.tbn.org.tw/occurrence/[紀錄識別號]
-查詢物種: https://taicol.tw/zh-hant/taxon/[TaiCOL編號]
+## 筆記  
+查詢觀測紀錄: https://www.tbn.org.tw/occurrence/[紀錄識別號] \
+查詢物種: https://taicol.tw/zh-hant/taxon/[TaiCOL編號] \
 Phoenixmap實作參考: https://github.com/valivalter/Phoenixmap/blob/main/bin/phoenixmap.js
+  
+計算包覆點集的外邊界: Concave Hull \
+https://github.com/mapbox/concaveman \
+https://turfjs.org/docs/api/concave  
 
-計算包覆點集的外邊界: Concave Hull
-https://github.com/mapbox/concaveman
-https://turfjs.org/docs/api/concave
-
-
-##　任務紀錄
-11/28 資料處理完成 (Ant)
-12/1 Phoenixmap基礎算法修改 (Ant)
-12/8 網頁設計 (Ant)
+## 任務紀錄
+11/28 資料處理完成 (Ant) \
+12/1 Phoenixmap基礎算法修改 (Ant) \
+12/8 網頁設計 (Ant) 
 
 ## TODO
-[ ] 網頁改進
-[ ] 報告投影片
+- [ ] 網頁改進
+- [ ] 報告投影片
