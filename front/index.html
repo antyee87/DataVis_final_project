@@ -13,8 +13,8 @@
         <header class="topbar">
             <h1>台灣鳥類分布 <span class="sub">Phoenixmap</span></h1>
             <div class="top-btns">
+                <button id="calc-toggle" class="btn" type="button" aria-expanded="false" aria-controls="calc-body">計算設定 <span class="chev">▾</span></button>
                 <button id="filter-toggle" class="btn" type="button" aria-expanded="true" aria-controls="filter-body">資料篩選 <span class="chev">▾</span></button>
-                <button id="calc-toggle" class="btn" type="button" aria-expanded="false" aria-controls="calc-body">計算設定 <span class="chev">▸</span></button>
             </div>
         </header>
         <section id="calc-body" aria-label="計算設定">
@@ -138,6 +138,21 @@
     </main>
 
     <footer id="footer">
+        <section>
+            <h2>使用說明</h2>
+            <ul>
+                <li>右上角按鈕可以隱藏與展開計算設定或預設篩選。</li>
+                <li>計算設定可以設定凹包演算法使用的函式庫與concavity。</li>
+                <li>添加資料以進行顯示。</li>
+                <li>可以設定圖例標題與顏色，顏色在圖例區也可以修改。</li>
+                <li>重繪時只會採用視野內的資料點進行繪製，縮放平移不會自動重繪，需要點擊左側按鈕重繪。</li>
+                <li>滑鼠懸停在<i>Phoenixmap</i>曲線上時會暫時凸顯該<i>Phoenixmap</i>並顯示詳細資料點，點擊時會持續該效果，對圖例操作也有同樣效果。</li>
+                <li>資料點權重不一定相同，取決於添加資料時設定的計數方式。</li>
+                <li>地圖左側有全螢幕按鈕。</li>
+                <li>右側圖例區可以調整寬度，圖例可以拖曳調整位置，按住ctrl或cmd可以多選圖例。</li>
+                <li>右鍵點擊圖例區有菜單可以調整圖例區顯示。</li>
+            </ul>
+        </section>
         <section class="src">
             <h2>資料來源</h2>
             <p>部份資料出處：農業部生物多樣性研究所-台灣生物多樣性網絡 (<a href="https://www.tbn.org.tw" target="_blank" rel="noopener">https://www.tbn.org.tw</a>)。</p>

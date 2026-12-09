@@ -34,6 +34,12 @@
         });
         $('adv-filter').addEventListener('toggle', () => document.dispatchEvent(new Event('layoutchange')));
 
+        // 按下添加後，若圖表在畫面下方就捲到圖表
+        const stageEl = $('stage');
+        ['btn-add', 'btn-years', 'btn-seasons', 'btn-months'].forEach((id) => $(id).addEventListener('click', () => {
+            setTimeout(() => { if (stageEl.getBoundingClientRect().top > 8) stageEl.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 50);
+        }));
+
         /* ----- 物種 ----- */
         const input = $('sp-input'), list = $('sp-list'), chips = $('sp-chips');
         function visibleItems() { return Array.from(list.querySelectorAll('li:not([hidden])')); }

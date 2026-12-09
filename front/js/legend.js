@@ -9,6 +9,7 @@
         info: '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 11v6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><circle cx="12" cy="7.4" r="1.4" fill="currentColor"/></svg>',
     };
     const DEFAULT = { cols: 2, rows: 4 };
+    const MIN_CARD_H = 100; // 卡片高度下限（px），僅避免設太多列時內容被壓扁
 
     function hashSeed(s) { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
     function rng(seed) { return function () { seed |= 0; seed = (seed + 0x6D2B79F5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
@@ -30,7 +31,7 @@
             grid.style.gridTemplateColumns = `repeat(${cfg.cols}, minmax(0, 1fr))`;
             const gap = 10, pad = 10;
             const h = scroller.clientHeight - pad * 2 - gap * (cfg.rows - 1);
-            grid.style.setProperty('--row-h', Math.max(170, Math.floor(h / cfg.rows)) + 'px');
+            grid.style.setProperty('--row-h', Math.max(MIN_CARD_H, Math.floor(h / cfg.rows)) + 'px');
             cards.forEach((c, id) => drawBox(app.getLayer(id)));
         }
         new ResizeObserver(layoutGrid).observe(scroller);

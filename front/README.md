@@ -11,6 +11,6 @@
 - `twCounty2010.topo.json`：縣市界底圖
 
 ## 計算設定（v20261209）
-- 凹包演算法可在 **concaveman**（預設，https://github.com/mapbox/concaveman ，由 jsDelivr 載入）與 **turf.convex** 之間切換；`concavity` 預設 10，數值愈小外框愈貼近資料點、愈大愈接近凸包。變更後按地圖上的重繪鈕套用。
+- 凹包演算法可在 **concaveman**（預設，https://github.com/mapbox/concaveman ，由 jsDelivr 載入）與 **turf.convex** 之間切換；`concavity` 預設 100，數值愈小外框愈貼近資料點、愈大愈接近凸包。變更後按地圖上的重繪鈕套用。
 - 篩選新增緯度／經度範圍；地圖右上 `#` 鈕可開關經緯線。
 - 若 concaveman CDN 無法載入，圖層會顯示錯誤，可切換為 turf.convex。

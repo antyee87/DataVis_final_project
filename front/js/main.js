@@ -449,7 +449,7 @@
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('record-dlg').hidden) closeRecord(); });
 
     /* ---------- 版面 ---------- */
-    function syncTopHeight() { document.documentElement.style.setProperty('--top-h', $('top').offsetHeight + 'px'); }
+    function syncTopHeight() { const r = document.documentElement.style; r.setProperty('--top-h', $('top').offsetHeight + 'px'); const bar = document.querySelector('.topbar'); if (bar) r.setProperty('--bar-h', bar.offsetHeight + 'px'); }
     new ResizeObserver(syncTopHeight).observe($('top'));
     document.addEventListener('layoutchange', syncTopHeight);
 

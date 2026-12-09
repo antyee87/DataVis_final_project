@@ -1,7 +1,11 @@
 :root {
     --bg: #f3f5f8; --panel: #ffffff; --text: #0f172a; --muted: #334155; --border: #94a3b8; --line: #cbd5e1;
     --primary: #1d4ed8; --primary-d: #1e40af; --danger: #b91c1c; --focus: #f59e0b;
-    --top-h: 0px; --legend-w: 300px;
+    --top-h: 0px; --bar-h: 64px; --legend-w: 300px;
+    /* ===== 圖表（地圖＋圖例）高度：調整這一行即可 =====
+       預設 = 整個視窗高度扣掉頂端標題列，最低 560px。
+       想更高：改成 calc(100vh - var(--bar-h) + 120px)，或固定值如 900px；想要整個視窗一樣高：100vh。 */
+    --stage-h: max(560px, calc(100vh - var(--bar-h)));
     font-family: system-ui, -apple-system, "Segoe UI", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
     font-size: 16px; color: var(--text);
 }
@@ -52,7 +56,7 @@ h1, h2 { margin: 0; }
 .icon-btn:hover { background: #e2e8f0; }
 
 /* 舞台 */
-#stage { position: relative; display: flex; height: max(480px, calc(100vh - var(--top-h))); background: #fff; border-bottom: 1px solid var(--border); overflow: hidden; }
+#stage { position: relative; display: flex; height: var(--stage-h); background: #fff; border-bottom: 1px solid var(--border); overflow: hidden; }
 #stage:fullscreen, #stage.pseudo-fs { height: 100vh !important; } #stage.pseudo-fs { position: fixed; inset: 0; z-index: 3000; }
 #map, #map.leaflet-container { flex: 1; min-width: 0; background: #dbe7f3; }
 .redraw-ctl { margin-top: 10px; }
