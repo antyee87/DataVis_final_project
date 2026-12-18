@@ -208,7 +208,17 @@
         });
 
         /* ----- 計算設定與說明按鈕 ----- */
-        $('hull-algo').addEventListener('change', () => { app.settings.hull = $('hull-algo').value; app.emit('settings'); });
+        function syncHullUi() {
+            const isTurf = $('hull-algo').value === 'turf';
+            $('concavity').disabled = isTurf;
+            $('concavity').title = isTurf ? 'turf.convex 為凸包演算法，不使用 concavity 參數' : '';
+        }
+        $('hull-algo').addEventListener('change', () => {
+            app.settings.hull = $('hull-algo').value;
+            syncHullUi();
+            app.emit('settings');
+        });
+        syncHullUi();
         $('concavity').addEventListener('input', () => { const v = Number($('concavity').value); if (v > 0) { app.settings.concavity = v; app.emit('settings'); } });
         $('concavity').addEventListener('blur', () => { if (!(Number($('concavity').value) > 0)) $('concavity').value = app.settings.concavity; });
         document.querySelectorAll('.help-btn').forEach((b) => b.addEventListener('click', () => {
