@@ -100,6 +100,9 @@
             } else if (e.key === 'Escape') openList(false);
         });
         document.addEventListener('pointerdown', (e) => { if (!$('sp-combo').contains(e.target)) openList(false); });
+        document.addEventListener('focusin', (e) => {
+            if (!list.hidden && !$('sp-combo').contains(e.target)) openList(false);
+        });
 
         /* ----- 月份選單 ----- */
         for (const id of ['m-from', 'm-to']) {
