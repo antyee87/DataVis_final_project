@@ -30,7 +30,7 @@
             </div>
             <div id="help-hull" class="help-box" hidden>
                 <p><b>凹包演算法</b>：決定 phoenixmap 外框（包住資料點的曲線）用哪個函式庫產生。</p>
-                <p><b>concaveman</b>（預設）直接處理座標陣列；<b>turf.convex</b> 需要先把資料包成 GeoJSON 再交給 turf。資料點很多時，前者的額外負擔較小。兩者都使用右邊的 concavity，外框形狀應相近。</p>
+                <p><b>concaveman</b>（預設）直接處理座標陣列，並使用右邊的 concavity 參數調整貼合程度；<b>turf.convex</b> 為凸包（Convex Hull）演算法，會先把資料轉為 GeoJSON 再產生外框，不使用 concavity 參數。</p>
             </div>
             <div id="help-concavity" class="help-box" hidden>
                 <p><b>concavity</b>：控制外框貼合資料點分布的程度（相對值）。</p>
