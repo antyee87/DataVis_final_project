@@ -263,7 +263,12 @@
 
     async function buildLayer(spec, specIndex) {
         const f = spec.filters;
-        const sel = { startKey: keyOf(f.startISO), endKey: keyOf(f.endISO), mFrom: f.mFrom, mTo: f.mTo, errMax: f.errMax, eleMin: f.eleMin, eleMax: f.eleMax };
+        const sel = {
+            startKey: keyOf(f.startISO), endKey: keyOf(f.endISO),
+            mFrom: f.mFrom, mTo: f.mTo,
+            errMax: f.errMax, eleMin: f.eleMin, eleMax: f.eleMax,
+            latMin: f.latMin, latMax: f.latMax, lonMin: f.lonMin, lonMax: f.lonMax,
+        };
         const jobs = [];
         spec.taxa.forEach((t) => t.ids.forEach((id) => jobs.push({ t, id })));
         const res = await Promise.allSettled(jobs.map((j) => BA.data.acquire(j.id)));
