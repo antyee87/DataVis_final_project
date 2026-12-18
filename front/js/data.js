@@ -5,8 +5,11 @@
     const cache = new Map(); // id -> {refs, promise}
 
     const TAICOL = 'https://taicol.tw/zh-hant/taxon/';
+    // 統一管理資料來源路徑：本地測試用 ''；繳交／部署時改成 GitHub Raw 網址（結尾保留斜線 /）
+    // 例如：'https://raw.githubusercontent.com/<帳號>/<專案名稱>/main/front/'
+    const DATA_BASE_URL = '';
 
-    async function loadTaxa(url = 'category_list.csv') {
+    async function loadTaxa(url = DATA_BASE_URL + 'category_list.csv') {
         const res = await fetch(url);
         if (!res.ok) throw new Error('無法載入 ' + url + '（' + res.status + '）');
         const rows = csv.parseRows(await res.text());
@@ -28,7 +31,7 @@
         if (!e) {
             e = { refs: 0, promise: null };
             e.promise = (async () => {
-                const res = await fetch('category_data/' + encodeURIComponent(id) + '.csv');
+                const res = await fetch(DATA_BASE_URL + 'category_data/' + encodeURIComponent(id) + '.csv');
                 if (!res.ok) throw new Error(id + '.csv 載入失敗（' + res.status + '）');
                 const ds = csv.parseObservations(await res.arrayBuffer());
                 ds.id = id;
