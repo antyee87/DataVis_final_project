@@ -89,13 +89,16 @@
         }
         if (!b) b = DEFAULT_BOUNDS;
         const dLat = Math.max(0.02, b[1][0] - b[0][0]), dLon = Math.max(0.02, b[1][1] - b[0][1]);
-        const padLat = dLat * 0.12, padLon = dLon * 0.12; // 邊緣留白需大於 viewInsetRatio，首次顯示時全部資料點才會納入計算
+        const padLat = dLat * 0.12, padLon = dLon * 0.12;
         const lb = L.latLngBounds([[b[0][0] - padLat, b[0][1] - padLon], [b[1][0] + padLat, b[1][1] + padLon]]);
         const size = map.getSize();
         if (size.x < 10 || size.y < 10) return lb;
+        
+        map.setMaxBounds(null); 
+        map.setMinZoom(1);      
+        if (fit) map.fitBounds(lb, { animate: false });
         map.setMaxBounds(lb);
         map.setMinZoom(Math.max(1, map.getBoundsZoom(lb, false)));
-        if (fit) map.fitBounds(lb, { animate: false });
         return lb;
     };
     app.resetView = function () { const lb = app.updateBounds(); map.fitBounds(lb, { animate: true }); };
@@ -306,7 +309,7 @@
         app.layers.push(...built);
         const lb = app.updateBounds();
         const nb = built.reduce((a, l) => a ? [[Math.min(a[0][0], l.bbox[0][0]), Math.min(a[0][1], l.bbox[0][1])], [Math.max(a[1][0], l.bbox[1][0]), Math.max(a[1][1], l.bbox[1][1])]] : l.bbox, null);
-        if (!hadLayers || !map.getBounds().intersects(L.latLngBounds(nb))) map.fitBounds(lb, { animate: false });
+        if (!hadLayers || !map.getBounds().contains(L.latLngBounds(nb))) map.fitBounds(lb, { animate: false });
         app.emit('layers');
         built.forEach((ly) => app.requestCompute(ly, true));
         return built.length;
@@ -323,11 +326,14 @@
         if (phoenix.focusPoint && phoenix.focusPoint.layer === ly) { phoenix.focusPoint = null; closeRecord(); }
         const g = app.groups.get(ly.groupId); if (g) recolorGroup(g);
         pruneGroups();
-        app.updateBounds();
+        app.updateBounds(app.layers.length === 0);
         app.refreshScale();
         app.emit('layers'); app.emit('active'); phoenix.redraw();
     };
-    app.clearLayers = function () { [...app.layers].forEach((l) => app.removeLayer(l.id)); };
+    app.clearLayers = function () {
+    [...app.layers].forEach((l) => app.removeLayer(l.id));
+    app.updateBounds(true);
+    };
 
     app.setVisible = function (id, v) {
         const ly = app.getLayer(id); if (!ly) return;
