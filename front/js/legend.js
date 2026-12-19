@@ -148,7 +148,13 @@
             e.line.style.height = Math.max(2, app.c) + 'px';
             e.line.style.background = ly.color;
             e.color.value = ly.color;
-            e.dlabel.textContent = '= ' + app.fmtDensity(app.d) + ' ' + app.unit(ly);
+            if (ly.curve && ly.curve.dens && ly.curve.dens.length) {
+                const m = ly.curve.dens.reduce((a, b) => a + b, 0) / ly.curve.dens.length;
+                e.dlabel.textContent = '平均 ' + app.fmtDensity(m) + ' ' + app.unit(ly);
+                } 
+                else {
+                    e.dlabel.textContent = '—';
+                }
             let note = '';
             if (ly.status === 'computing' && !ly.curve) note = '計算中…';
             else if (ly.status === 'empty') note = '視野內資料點不足';
