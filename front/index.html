@@ -53,7 +53,7 @@
                     <select id="count-mode"><option value="individuals">個體數量加權（單位：隻）</option><option value="records">觀測紀錄筆數（單位：筆）</option></select></div>
             </div>
             <details id="adv-filter" class="adv">
-                <summary>進階篩選 <small class="hint">日期、月份、座標範圍、海拔、座標誤差（未展開時仍套用目前的設定）</small></summary>
+                <summary>進階篩選 <small class="hint">日期、月份、座標範圍、海拔、座標誤差（收合時不套用，改用預設：全期間、全年、不限範圍）</small></summary>
                 <div class="adv-groups">
                     <fieldset class="adv-group"><legend>時間</legend>
                         <div class="field"><label for="d-start">起始日期</label><input id="d-start" type="date"></div>
@@ -77,6 +77,7 @@
                             <select id="err-max"><option value="">不限（≤ 5000 公尺）</option><option>100</option><option>500</option><option>1000</option><option>2000</option></select></div>
                     </fieldset>
                 </div>
+                <button id="btn-reset" class="btn" type="button" title="清除物種選擇與所有篩選欄位，回到預設值（不影響已添加的圖層）" style="margin: 0px 5px 12px 12px;">重設篩選條件</button>
             </details>
             <div class="basic-row">
                 <div class="field"><label for="layer-title">圖例標題（選填）</label><input id="layer-title" type="text" maxlength="80"
@@ -101,6 +102,7 @@
                 <button id="btn-seasons" class="btn" type="button" title="春(3–5)、夏(6–8)、秋(9–11)、冬(12–2)各一張（忽略月份範圍）">不同季節</button>
                 <button id="btn-months" class="btn" type="button" title="1–12 月各一張（忽略月份範圍）">不同月份</button>
                 <span class="sep" aria-hidden="true"></span>
+                
                 <button id="btn-clear-all" class="btn" type="button">全部清除</button>
                 <div id="filter-status" role="status" aria-live="polite">載入中…</div>
             </div>
@@ -125,7 +127,7 @@
             <div id="legend-help" hidden>
                 <p><b>線帶</b>：phoenixmap 沿分布範圍邊界繪製，線帶愈粗代表該處密度愈高。</p>
                 <p><b>方框</b>：自圓心側（上）到曲線側（下）的密度剖面，點愈多代表愈密。</p>
-                <p><b>色條</b>：寬度為標準線寬 c，代表的密度標示在下方；所有圖例共用同一標準。密度單位：以個體數量加權時為「隻/km²」，每筆權重為 1 時為「筆/km²」。</p>
+                <p><b>色條</b>：寬度為標準線寬 c，顏色為該圖層的顏色。標準線段（黑色）與其對應的密度標示在地圖右上角，所有圖例共用同一標準，不是各圖例自己的平均密度。</p>
                 <p>點擊圖例或地圖上的線帶可選取；按住 Ctrl（Mac 為 ⌘）可複選，選取後可一次隱藏、顯示或刪除（隱藏的圖例也能選取）。</p>
                 <p>右鍵圖例區可調整行列數；拖曳卡片可排序，排在前面的圖層畫在上層。</p>
             </div>

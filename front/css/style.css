@@ -101,7 +101,6 @@ h1, h2 { margin: 0; }
 .lg-line-wrap { flex: none; width: 100%; display: flex; align-items: center; cursor: pointer; position: relative; padding: 2px 0; }
 .lg-line { display: block; width: 100%; border-radius: 2px; border: 1px solid rgba(15,23,42,.5); }
 .lg-color { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
-.lg-dlabel { font-size: .8125rem; font-weight: 600; line-height: 1.3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .lg-hidden-badge { display: none; position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%) rotate(-8deg); padding: 3px 12px; border: 2px dashed var(--muted); border-radius: 6px; background: rgba(255,255,255,.92); font-weight: 700; color: var(--muted); pointer-events: none; z-index: 1; }
 .lg-card.is-hidden { background: repeating-linear-gradient(135deg, #f1f5f9 0 8px, #e2e8f0 8px 16px); border-style: dashed; }
 .lg-card.is-hidden .lg-body, .lg-card.is-hidden .lg-foot, .lg-card.is-hidden .lg-title { opacity: .45; } .lg-card.is-hidden .lg-hidden-badge { display: block; }
@@ -160,3 +159,12 @@ body.is-dragging-legend { cursor: grabbing; user-select: none; }
 .adv-group .field-months, .adv-group .field-ele, .adv-group .field-latlon { grid-column: 1 / -1; }
 @media (max-width: 1000px) { .basic-row { grid-template-columns: 1fr 1fr; } .basic-row .field-species { grid-column: 1 / -1; } }
 @media (max-width: 560px) { .basic-row { grid-template-columns: 1fr; } }
+
+/* 地圖右上角：標準線段 */
+.scale-ctl { background: rgba(255,255,255,.95); border: 1px solid var(--border); border-radius: 8px; padding: 6px 8px; box-shadow: 0 2px 8px rgba(15,23,42,.2); max-width: 300px; }
+.sc-row { display: flex; align-items: center; gap: 8px; }
+.sc-line { display: block; width: 72px; flex: none; background: #000; border-radius: 2px; }
+.sc-label { font-weight: 700; font-size: .9375rem; white-space: nowrap; }
+.sc-help { width: 24px; height: 24px; flex: none; border: 2px solid var(--primary); border-radius: 50%; background: #fff; color: var(--primary); font-weight: 700; line-height: 1; cursor: pointer; padding: 0; }
+.sc-help:hover, .sc-help[aria-expanded=true] { background: var(--primary); color: #fff; }
+.sc-pop { margin-top: 6px; font-size: .875rem; line-height: 1.45; } .sc-pop[hidden] { display: none; } .sc-pop p { margin: 0 0 4px; }

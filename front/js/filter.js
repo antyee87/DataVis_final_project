@@ -131,16 +131,21 @@
 
         function read() {
             if (!selected.size) { setStatus('請先選擇至少一個物種。', true); input.focus(); return null; }
-            const startISO = $('d-start').value || FULL_START, endISO = $('d-end').value || FULL_END;
-            if (startISO > endISO) { setStatus('起始時間不可晚於結束時間。', true); return null; }
-            const latMin = numOrNull('lat-min'), latMax = numOrNull('lat-max'), lonMin = numOrNull('lon-min'), lonMax = numOrNull('lon-max');
-            if (latMin != null && latMax != null && latMin > latMax) { setStatus('緯度下限不可大於上限。', true); return null; }
-            if (lonMin != null && lonMax != null && lonMin > lonMax) { setStatus('經度下限不可大於上限。', true); return null; }
-            const eleMin = numOrNull('ele-min'), eleMax = numOrNull('ele-max');
-            if (eleMin != null && eleMax != null && eleMin > eleMax) { setStatus('海拔下限不可大於上限。', true); return null; }
+            const adv = $('adv-filter').open; // 進階篩選收合時不套用，一律使用預設值
+            let filters = { startISO: FULL_START, endISO: FULL_END, mFrom: 1, mTo: 12, errMax: null, eleMin: null, eleMax: null, latMin: null, latMax: null, lonMin: null, lonMax: null };
+            if (adv) {
+                const startISO = $('d-start').value || FULL_START, endISO = $('d-end').value || FULL_END;
+                if (startISO > endISO) { setStatus('起始時間不可晚於結束時間。', true); return null; }
+                const latMin = numOrNull('lat-min'), latMax = numOrNull('lat-max'), lonMin = numOrNull('lon-min'), lonMax = numOrNull('lon-max');
+                if (latMin != null && latMax != null && latMin > latMax) { setStatus('緯度下限不可大於上限。', true); return null; }
+                if (lonMin != null && lonMax != null && lonMin > lonMax) { setStatus('經度下限不可大於上限。', true); return null; }
+                const eleMin = numOrNull('ele-min'), eleMax = numOrNull('ele-max');
+                if (eleMin != null && eleMax != null && eleMin > eleMax) { setStatus('海拔下限不可大於上限。', true); return null; }
+                filters = { startISO, endISO, mFrom: +$('m-from').value, mTo: +$('m-to').value, errMax: $('err-max').value === '' ? null : +$('err-max').value, eleMin, eleMax, latMin, latMax, lonMin, lonMax };
+            }
             return {
                 taxa: [...selected.values()],
-                filters: { startISO, endISO, mFrom: +$('m-from').value, mTo: +$('m-to').value, errMax: $('err-max').value === '' ? null : +$('err-max').value, eleMin, eleMax, latMin, latMax, lonMin, lonMax },
+                filters,
                 countMode: $('count-mode').value,
                 customTitle: $('layer-title').value.trim(),
             };
@@ -203,6 +208,16 @@
             const specs = [];
             for (let m = 1; m <= 12; m++) specs.push({ taxa: r.taxa, filters: clone(r.filters, { mFrom: m, mTo: m }), countMode: r.countMode, title: `${speciesLabel(r.taxa)} · ${m}月` });
             submit(specs, { mode: 'fixed', colors: specs.map((_, i) => BA.colors.monthColor(i + 1)) });
+        });
+
+        $('btn-reset').addEventListener('click', () => {
+            selected.clear(); input.value = ''; refreshList(); renderChips();
+            $('d-start').value = FULL_START; $('d-end').value = FULL_END;
+            $('m-from').value = 1; $('m-to').value = 12; $('err-max').value = '';
+            ['ele-min', 'ele-max', 'lat-min', 'lat-max', 'lon-min', 'lon-max'].forEach((id) => { $(id).value = ''; });
+            $('count-mode').value = 'individuals'; $('layer-title').value = '';
+            cMode.value = 'auto'; cMode.dispatchEvent(new Event('change'));
+            setStatus('已重設篩選條件。');
         });
 
         $('btn-clear-all').addEventListener('click', async () => {

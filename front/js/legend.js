@@ -98,11 +98,10 @@
               <div class="lg-body"><canvas class="lg-box"></canvas><div class="lg-note" aria-live="polite"></div></div>
               <div class="lg-foot">
                 <label class="lg-line-wrap" title="點擊可更改顏色"><span class="lg-line"></span><input type="color" class="lg-color" aria-label="更改此圖層顏色"></label>
-                <span class="lg-dlabel"></span>
               </div>
               <button type="button" class="lg-icon lg-infobtn" aria-label="查看篩選條件與詳細資料" title="詳細資料">${SVG.info}</button>
               <div class="lg-hidden-badge">已隱藏</div>`;
-            const entry = { el: c, canvas: c.querySelector('canvas'), title: c.querySelector('.lg-title'), eye: c.querySelector('.lg-eye'), line: c.querySelector('.lg-line'), dlabel: c.querySelector('.lg-dlabel'), note: c.querySelector('.lg-note'), color: c.querySelector('.lg-color') };
+            const entry = { el: c, canvas: c.querySelector('canvas'), title: c.querySelector('.lg-title'), eye: c.querySelector('.lg-eye'), line: c.querySelector('.lg-line'), note: c.querySelector('.lg-note'), color: c.querySelector('.lg-color') };
             cards.set(ly.id, entry);
             new ResizeObserver(() => drawBox(app.getLayer(ly.id))).observe(entry.canvas);
             return entry;
@@ -148,7 +147,6 @@
             e.line.style.height = Math.max(2, app.c) + 'px';
             e.line.style.background = ly.color;
             e.color.value = ly.color;
-            e.dlabel.textContent = '= ' + app.fmtDensity(app.d) + ' ' + app.unit(ly);
             let note = '';
             if (ly.status === 'computing' && !ly.curve) note = '計算中…';
             else if (ly.status === 'empty') note = '視野內資料點不足';

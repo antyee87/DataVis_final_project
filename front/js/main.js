@@ -52,6 +52,26 @@
             },
         });
         new Ctl().addTo(map);
+        const ScaleCtl = L.Control.extend({
+            options: { position: 'topright' },
+            onAdd() {
+                const box = L.DomUtil.create('div', 'scale-ctl');
+                box.innerHTML = '<div class="sc-row"><span class="sc-line" aria-hidden="true"></span><span class="sc-label"></span><button type="button" class="sc-help" aria-expanded="false" aria-label="說明：標準線段" title="這條線代表什麼？">?</button></div>'
+                    + '<div class="sc-pop" hidden><p><b>標準線段</b>：寬度為線寬基準 c，對應<b>全部圖層（含隱藏）曲線取樣點的平均密度 d</b>。</p><p>地圖上任何 phoenixmap 的線帶若與這條線一樣寬，該處密度約等於 d；兩倍寬約為 2d。所有圖例共用同一標準，這<b>不是</b>某個圖例自己的平均密度。</p><p>單位：個體數量加權為「隻/km²」，每筆權重為 1 時為「筆/km²」。</p></div>';
+                const line = box.querySelector('.sc-line'), label = box.querySelector('.sc-label'), btn = box.querySelector('.sc-help'), pop = box.querySelector('.sc-pop');
+                btn.addEventListener('click', () => { pop.hidden = !pop.hidden; btn.setAttribute('aria-expanded', String(!pop.hidden)); });
+                const upd = () => {
+                    line.style.height = Math.max(2, app.c) + 'px';
+                    const units = [...new Set(app.layers.map((l) => app.unit(l)))];
+                    const u = units.length === 1 ? units[0] : units.length ? units.join(' 或 ') : '';
+                    label.textContent = app.layers.length ? '= ' + app.fmtDensity(app.d) + ' ' + u : '尚無圖層';
+                };
+                app.on('scale', upd); app.on('layers', upd); upd();
+                L.DomEvent.disableClickPropagation(box); L.DomEvent.disableScrollPropagation(box);
+                return box;
+            },
+        });
+        new ScaleCtl().addTo(map);
         const RedrawCtl = L.Control.extend({
             options: { position: 'topleft' },
             onAdd() {
