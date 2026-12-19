@@ -148,7 +148,7 @@
         const full = map.getBounds();
         return { inset: { west: nw.lng, east: se.lng, north: nw.lat, south: se.lat }, full: { west: full.getWest(), east: full.getEast(), north: full.getNorth(), south: full.getSouth() } };
     }
-    const viewKey = (v) => [v.inset.west, v.inset.south, v.inset.east, v.inset.north].map((x) => x.toFixed(5)).join(',') + '|' + app.settings.hull + '|' + app.settings.concavity;
+    const viewKey = (v) => [v.inset.west, v.inset.south, v.inset.east, v.inset.north].map((x) => x.toFixed(5)).join(',') + '|' + app.settings.hull + '|' + app.settings.concavity + '|' + app.settings.samples + '|' + app.settings.windowSize;
 
     /** 顯示用資料點＝整個視窗內；送進 phoenixmap 計算的＝內縮範圍內 */
     function collectView(ly, vr) {

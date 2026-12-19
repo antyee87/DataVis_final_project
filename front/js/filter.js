@@ -229,6 +229,15 @@
         $('hull-algo').addEventListener('change', () => { app.settings.hull = $('hull-algo').value; app.emit('settings'); });
         $('concavity').addEventListener('input', () => { const v = Number($('concavity').value); if (v > 0) { app.settings.concavity = v; app.emit('settings'); } });
         $('concavity').addEventListener('blur', () => { if (!(Number($('concavity').value) > 0)) $('concavity').value = app.settings.concavity; });
+        const clampInt = (v, lo, hi) => Math.min(hi, Math.max(lo, Math.round(v)));
+        function applyNW(fromWin) {
+            const n = clampInt(Number($('samples').value) || app.settings.samples, 100, 20000);
+            const x = clampInt(Number($('win-size').value), 0, Math.floor((n - 1) / 2));
+            $('samples').value = n; $('win-size').value = Number.isFinite(x) ? x : app.settings.windowSize;
+            app.settings.samples = n; app.settings.windowSize = Number($('win-size').value);
+            app.emit('settings');
+        }
+        ['samples', 'win-size'].forEach((id) => { $(id).addEventListener('change', applyNW); $(id).addEventListener('keydown', (e) => { if (e.key === 'Enter') applyNW(); }); });
         document.querySelectorAll('.help-btn').forEach((b) => b.addEventListener('click', () => {
             const box = $(b.dataset.help), open = box.hidden;
             box.hidden = !open; b.setAttribute('aria-expanded', String(open)); b.classList.toggle('on', open);

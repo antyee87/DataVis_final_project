@@ -26,11 +26,25 @@
                 <div class="setting"><label for="concavity">concavity</label>
                     <input id="concavity" type="number" min="0.1" step="any" value="10">
                     <button type="button" class="help-btn" data-help="help-concavity" aria-expanded="false" aria-controls="help-concavity" aria-label="說明：concavity" title="這個設定是做什麼的？">?</button></div>
+                <div class="setting"><label for="samples">取樣數 n</label>
+                    <input id="samples" type="number" min="100" max="20000" step="100" value="3000">
+                    <button type="button" class="help-btn" data-help="help-samples" aria-expanded="false" aria-controls="help-samples" aria-label="說明：取樣數 n" title="這個設定是做什麼的？">?</button></div>
+                <div class="setting"><label for="win-size">視窗大小 x</label>
+                    <input id="win-size" type="number" min="0" step="10" value="300">
+                    <button type="button" class="help-btn" data-help="help-window" aria-expanded="false" aria-controls="help-window" aria-label="說明：視窗大小 x" title="這個設定是做什麼的？">?</button></div>
                 <small class="hint">變更後需按地圖上的「重繪 phoenixmap」才會套用。</small>
             </div>
             <div id="help-hull" class="help-box" hidden>
                 <p><b>凹包演算法</b>：決定 phoenixmap 外框（包住資料點的曲線）用哪個函式庫產生。</p>
                 <p><b>concaveman</b>（預設）直接處理座標陣列；<b>turf.convex</b> 需要先把資料包成 GeoJSON 再交給 turf。資料點很多時，前者的額外負擔較小。兩者都使用右邊的 concavity，外框形狀應相近。</p>
+            </div>
+            <div id="help-samples" class="help-box" hidden>
+                <p><b>取樣數 n</b>：外框曲線被等距切成 n 個取樣點，每一點各算一個密度。</p>
+                <p>n 愈大，線帶愈平滑、細節愈多，但計算與繪製愈慢；n 太小則線帶會呈現折線或粗糙的階梯。放大到很細的比例尺時，可以調高 n；範圍 100～20000，預設 3000。</p>
+            </div>
+            <div id="help-window" class="help-box" hidden>
+                <p><b>視窗大小 x</b>：密度平滑用的滑動視窗，每個取樣點會取前後各 x 個取樣點（共 2x+1 點，以曲線弧長加權）的平均。單位是「取樣點數」，不是公尺。</p>
+                <p>x 愈大，線寬變化愈平緩、愈不受局部雜訊影響，但小範圍的密度差異會被抹平；x 愈小，愈能呈現細部變化，但線帶會較抖。0 代表不平滑。x 相對的是 n：n 加倍時，要得到相同的平滑範圍，x 也要加倍。上限為 (n−1)/2。</p>
             </div>
             <div id="help-concavity" class="help-box" hidden>
                 <p><b>concavity</b>：控制外框貼合資料點分布的程度（相對值）。</p>
@@ -77,7 +91,8 @@
                             <select id="err-max"><option value="">不限（≤ 5000 公尺）</option><option>100</option><option>500</option><option>1000</option><option>2000</option></select></div>
                     </fieldset>
                 </div>
-                <button id="btn-reset" class="btn" type="button" title="清除物種選擇與所有篩選欄位，回到預設值（不影響已添加的圖層）" style="margin: 0px 5px 12px 12px;">重設篩選條件</button>
+                <button id="btn-reset" class="btn" type="button" title="清除物種選擇與所有篩選欄位，回到預設值（不影響已添加的圖層）"
+                    style="margin: 0px 5px 12px 12px;">重設篩選條件</button>
             </details>
             <div class="basic-row">
                 <div class="field"><label for="layer-title">圖例標題（選填）</label><input id="layer-title" type="text" maxlength="80"
@@ -102,7 +117,6 @@
                 <button id="btn-seasons" class="btn" type="button" title="春(3–5)、夏(6–8)、秋(9–11)、冬(12–2)各一張（忽略月份範圍）">不同季節</button>
                 <button id="btn-months" class="btn" type="button" title="1–12 月各一張（忽略月份範圍）">不同月份</button>
                 <span class="sep" aria-hidden="true"></span>
-                
                 <button id="btn-clear-all" class="btn" type="button">全部清除</button>
                 <div id="filter-status" role="status" aria-live="polite">載入中…</div>
             </div>
