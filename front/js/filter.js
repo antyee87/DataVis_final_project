@@ -248,5 +248,21 @@
         $('d-start').min = $('d-end').min = FULL_START; $('d-start').max = $('d-end').max = FULL_END;
         $('d-start').value = FULL_START; $('d-end').value = FULL_END;
         buildList(); renderChips(); refreshGroups();
+
+        /* 添加範例 */
+        (async function () { 
+            const DEFAULT_FILTERS = { startISO: FULL_START, endISO: FULL_END, mFrom: 1, mTo: 12, errMax: null, eleMin: null, eleMax: null, latMin: null, latMax: null, lonMin: null, lonMax: null };
+            let specs;
+
+            specs = SEASONS.map((s) => ({ taxa: [taxa[19]], filters: clone(DEFAULT_FILTERS, { mFrom: s.from, mTo: s.to }), countMode: "individuals", title: `${speciesLabel([taxa[19]])} · ${s.label}（${s.from}–${s.to}月）` }));
+            await submit(specs, { mode: 'fixed', colors: SEASONS.map((s) => BA.colors.seasonColor(s.key)) });
+
+            specs = SEASONS.map((s) => ({ taxa: [taxa[42]], filters: clone(DEFAULT_FILTERS, { mFrom: s.from, mTo: s.to }), countMode: "individuals", title: `${speciesLabel([taxa[42]])} · ${s.label}（${s.from}–${s.to}月）` }));
+            await submit(specs, { mode: 'fixed', colors: SEASONS.map((s) => BA.colors.seasonColor(s.key)) });
+            app.setVisible("L5", false)
+            app.setVisible("L6", false)
+            app.setVisible("L7", false)
+            app.setVisible("L8", false)
+        })();
     };
 })(window.BA = window.BA || {});
